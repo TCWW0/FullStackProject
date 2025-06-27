@@ -1,0 +1,4 @@
+Concurrency,TotalTime(s),AvgLatency(s),RequestsPerSec
+100,3.2002,0.3161,312.4776
+150,2.0191,0.3241,445.7336
+200,1.7844,0.3413,560.426

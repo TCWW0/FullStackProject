@@ -1,0 +1,102 @@
+<mxfile host="Electron" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/26.1.1 Chrome/132.0.6834.210 Electron/34.3.3 Safari/537.36" version="26.1.1">
+  <diagram name="第 1 页" id="Ct_gIZFT-5n_Jv9SPPcT">
+    <mxGraphModel dx="1207" dy="715" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="Nya0DekcpINUNGD7oiz0-7" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="Nya0DekcpINUNGD7oiz0-1" target="Nya0DekcpINUNGD7oiz0-2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Nya0DekcpINUNGD7oiz0-1" value="Acceptor" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="405" y="170" width="140" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="Nya0DekcpINUNGD7oiz0-2" value="" style="swimlane;startSize=0;" vertex="1" parent="1">
+          <mxGeometry x="160" y="310" width="630" height="480" as="geometry" />
+        </mxCell>
+        <mxCell id="Nya0DekcpINUNGD7oiz0-39" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="Nya0DekcpINUNGD7oiz0-2" source="Nya0DekcpINUNGD7oiz0-3" target="Nya0DekcpINUNGD7oiz0-25">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Nya0DekcpINUNGD7oiz0-3" value="IO_Context" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="Nya0DekcpINUNGD7oiz0-2">
+          <mxGeometry x="175" y="50" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="Nya0DekcpINUNGD7oiz0-40" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="Nya0DekcpINUNGD7oiz0-2" source="Nya0DekcpINUNGD7oiz0-5" target="Nya0DekcpINUNGD7oiz0-29">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Nya0DekcpINUNGD7oiz0-5" value="IO_Context" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="Nya0DekcpINUNGD7oiz0-2">
+          <mxGeometry x="335" y="50" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="Nya0DekcpINUNGD7oiz0-41" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="Nya0DekcpINUNGD7oiz0-2" source="Nya0DekcpINUNGD7oiz0-6" target="Nya0DekcpINUNGD7oiz0-34">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Nya0DekcpINUNGD7oiz0-6" value="IO_Context" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="Nya0DekcpINUNGD7oiz0-2">
+          <mxGeometry x="490" y="50" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="Nya0DekcpINUNGD7oiz0-38" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="Nya0DekcpINUNGD7oiz0-2" source="Nya0DekcpINUNGD7oiz0-4" target="Nya0DekcpINUNGD7oiz0-21">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Nya0DekcpINUNGD7oiz0-4" value="IO_Context" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="Nya0DekcpINUNGD7oiz0-2">
+          <mxGeometry x="25" y="50" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="Nya0DekcpINUNGD7oiz0-21" value="" style="swimlane;startSize=0;" vertex="1" parent="Nya0DekcpINUNGD7oiz0-2">
+          <mxGeometry x="20" y="160" width="130" height="300" as="geometry" />
+        </mxCell>
+        <mxCell id="Nya0DekcpINUNGD7oiz0-22" value="DBService" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="Nya0DekcpINUNGD7oiz0-21">
+          <mxGeometry x="10" y="50" width="110" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="Nya0DekcpINUNGD7oiz0-23" value="RedisService" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="Nya0DekcpINUNGD7oiz0-21">
+          <mxGeometry x="10" y="120" width="110" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="Nya0DekcpINUNGD7oiz0-24" value="GrpcService" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="Nya0DekcpINUNGD7oiz0-21">
+          <mxGeometry x="10" y="190" width="110" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="Nya0DekcpINUNGD7oiz0-25" value="" style="swimlane;startSize=0;" vertex="1" parent="Nya0DekcpINUNGD7oiz0-2">
+          <mxGeometry x="170" y="160" width="130" height="300" as="geometry">
+            <mxRectangle x="160" y="160" width="50" height="40" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Nya0DekcpINUNGD7oiz0-26" value="DBService" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="Nya0DekcpINUNGD7oiz0-25">
+          <mxGeometry x="10" y="50" width="110" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="Nya0DekcpINUNGD7oiz0-27" value="RedisService" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="Nya0DekcpINUNGD7oiz0-25">
+          <mxGeometry x="10" y="120" width="110" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="Nya0DekcpINUNGD7oiz0-28" value="GrpcService" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="Nya0DekcpINUNGD7oiz0-25">
+          <mxGeometry x="10" y="190" width="110" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="Nya0DekcpINUNGD7oiz0-29" value="" style="swimlane;startSize=0;" vertex="1" parent="Nya0DekcpINUNGD7oiz0-2">
+          <mxGeometry x="330" y="160" width="130" height="300" as="geometry" />
+        </mxCell>
+        <mxCell id="Nya0DekcpINUNGD7oiz0-30" value="DBService" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="Nya0DekcpINUNGD7oiz0-29">
+          <mxGeometry x="10" y="50" width="110" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="Nya0DekcpINUNGD7oiz0-31" value="RedisService" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="Nya0DekcpINUNGD7oiz0-29">
+          <mxGeometry x="10" y="120" width="110" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="Nya0DekcpINUNGD7oiz0-32" value="GrpcService" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="Nya0DekcpINUNGD7oiz0-29">
+          <mxGeometry x="10" y="190" width="110" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="Nya0DekcpINUNGD7oiz0-34" value="" style="swimlane;startSize=0;" vertex="1" parent="Nya0DekcpINUNGD7oiz0-2">
+          <mxGeometry x="485" y="160" width="130" height="300" as="geometry" />
+        </mxCell>
+        <mxCell id="Nya0DekcpINUNGD7oiz0-35" value="DBService" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="Nya0DekcpINUNGD7oiz0-34">
+          <mxGeometry x="10" y="50" width="110" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="Nya0DekcpINUNGD7oiz0-36" value="RedisService" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="Nya0DekcpINUNGD7oiz0-34">
+          <mxGeometry x="10" y="120" width="110" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="Nya0DekcpINUNGD7oiz0-37" value="GrpcService" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="Nya0DekcpINUNGD7oiz0-34">
+          <mxGeometry x="10" y="190" width="110" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="Nya0DekcpINUNGD7oiz0-42" value="这是逻辑上的视图，实际对应的多个redis，db，grpc服务都存在着对应的缓冲，而且不是与对应的IO_Context绑定的，不过通过这个可以粗略的猜测对应的瓶颈，对应的最严重的自然就是对应的Acceptor往下面的线程推送连接的速率" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;" vertex="1" parent="1">
+          <mxGeometry x="10" y="10" width="320" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="Nya0DekcpINUNGD7oiz0-43" value="内部的逻辑处理为了避免回调地狱，直接使用的是同步模型，虽然可能会有性能的瓶颈，但是如果能够平衡好对应的Acceptor与对应的服务处理速率之间的倍率关系，维护起来比异步逻辑简单许多，且相对来说移植到Linux上后同步模型可以通过内核级别的负载均衡监听能够支持扩展对应的监听速率，对应的也不必去强行优化为异步的回调地狱" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;" vertex="1" parent="1">
+          <mxGeometry x="10" y="120" width="320" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="Nya0DekcpINUNGD7oiz0-44" value="这里只是简单的描述一下对应的服务之间的逻辑关系，实际上的关系不是这种强绑定的，只是给出我们希望有的" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;" vertex="1" parent="1">
+          <mxGeometry x="10" y="400" width="140" height="90" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
