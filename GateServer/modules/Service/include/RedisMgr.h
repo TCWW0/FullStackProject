@@ -8,10 +8,6 @@ class RedisMgr: public Singleton<RedisMgr>
 {
 	friend class Singleton<RedisMgr>;
 public:
-
-private:
-	RedisMgr();
-	std::unique_ptr<sw::redis::Redis> pool_;
     // Key-Value ²Ù×÷
     bool Set(const std::string& key, const std::string& value, int ttl_sec = -1);
     bool Get(const std::string& key, std::string& value);
@@ -31,6 +27,7 @@ private:
 
 //Config
 private:
+    RedisMgr();
     std::string host_;
     int port_;
     std::string passwd_;
@@ -38,4 +35,5 @@ private:
     int timeout_ms_;
     int connect_timeout_ms_;
     int keep_alive_sec_;
+    std::unique_ptr<sw::redis::Redis> pool_;
 };

@@ -1,7 +1,6 @@
 #include "MySQLDAO.h"
 #include "ConfigMgr.h"
 #include "Logger.h"
-#include "const.h"
 
 MysqlPool::MysqlPool()
 {
@@ -159,4 +158,65 @@ int MysqlDAO::regUser(UserRegistrationDTO& regInfo)
 		return -99999;
 	}
 
+}
+
+ErrorCodes MysqlDAO::resetPwd(UserResetPwdDTO& resetInfo)
+{
+	auto conn = this->pool_->getConnection();
+	Defer defer([this, &conn]() {
+		pool_->returnConnection(std::move(conn));
+		});
+
+	try {
+		auto res = conn->session_->sql("CALL proc_reg_user(? , ? , ?)").bind(resetInfo.name, resetInfo.email, resetInfo.password).execute();
+		auto row = res.fetchOne();
+		if (!row.isNull()) {
+			int  num = static_cast<int>(row[0]);
+			return static_cast<ErrorCodes> (num);
+		}
+		return ErrorCodes::Unknown;
+	}
+	catch (const mysqlx::Error& e) {
+		LOG_ERROR("MySQL error: %s", e.what());
+		return ErrorCodes::Unknown;
+	}
+	catch (const std::exception& e) {
+		LOG_ERROR("Exception: %s", e.what());
+		return ErrorCodes::Unknown;
+	}
+}
+
+bool MysqlDAO::checkLogin(const UserLoginReqDTO& req, UserLoginRspDTO& rsp)
+{
+	auto conn = this->pool_->getConnection();
+	Defer defer([this, &conn]() {
+		pool_->returnConnection(std::move(conn));
+	});
+	if (conn == nullptr) return false;
+	try {
+		auto& res = conn->session_->sql("SELECT  uid, name, email, pwd FROM user WHERE email = ?").bind(req.email).execute();
+		auto row = res.fetchOne();
+
+		// 如果没有找到用户，则返回 false
+		if (!row) return false;
+
+		std::string pwd = row[3].get<std::string>();
+		if (pwd != req.password) {
+			return false;
+		}
+
+		rsp.uid = row[0].get<int>();
+		rsp.name = row[1].get<std::string>();
+		rsp.email = row[2].get<std::string>();
+		rsp.password = pwd;
+		return true;
+	}
+	catch (const mysqlx::Error& e) {
+		LOG_ERROR("MySQL error: %s", e.what());
+		return false;
+	}
+	catch (const std::exception& e) {
+		LOG_ERROR("Exception: %s", e.what());
+		return false;
+	}
 }

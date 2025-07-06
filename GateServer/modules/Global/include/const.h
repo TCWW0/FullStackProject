@@ -15,7 +15,7 @@ enum ErrorCodes {
     EmailNotMatch = 1007,   //邮箱不匹配
     PasswdUpFailed = 1008,  //更新密码失败
     PasswdInvalid = 1009,   //密码更新失败
-    Unknown = 1010,
+    Unknown = 9999,
 };
 
 // 数据库操作状态码，专用于数据库模块相关操作的返回结果

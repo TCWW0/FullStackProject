@@ -1,0 +1,2 @@
+Threads,LogsPerThread,TotalLogs,Time(s),Throughput(logs/s),Latency(ms)
+1,10000,10000,0.0454699,219926,0.00441629

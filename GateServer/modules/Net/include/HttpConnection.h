@@ -17,7 +17,7 @@ using namespace boost::asio::ip;
 //这一个是提供给外界的注册函数，对应的获取当前的json的元数据进行解析
 using JsonBusinessHandler = std::function<bool(const Json::Value&, Json::Value&)>;
 
-//本类只是挂载到对应的ioc上，不会影响其的声明周期
+//本类只是挂载到对应的ioc上，不会影响其的生命周期
 class HttpConnection:public std::enable_shared_from_this< HttpConnection>
 {
 	friend bool handleJsonRequest(std::shared_ptr<HttpConnection>,

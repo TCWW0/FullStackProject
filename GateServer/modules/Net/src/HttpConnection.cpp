@@ -115,9 +115,11 @@ void HttpConnection::writeResponse()
 }
 
 //该api提供了一个统一的接口，但是同时也限制了对应的回调可以做的事，就是值能写对应的rsp参数中的内容
-//对应的内容可以进行自动的回传
+//请注意，对应的这个api在破坏封装性的同时，也是约束了下面的封装性，对应破坏的可以在这一层中找到
 bool handleJsonRequest(std::shared_ptr<HttpConnection>conn, JsonBusinessHandler handler)
 {
+	conn->response_.set(http::field::content_type, "text/json");
+
 	auto body_str = boost::beast::buffers_to_string(conn->request_.body().data());
 	Json::Value req_json;
 	Json::Reader reader;

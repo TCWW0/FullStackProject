@@ -10,6 +10,7 @@
 #include <condition_variable>
 
 #include "UserDTO.h"
+#include "const.h"
 
 class SqlSession {
 public:
@@ -57,7 +58,8 @@ public:
 	MysqlDAO();
 	~MysqlDAO();
 	int regUser(UserRegistrationDTO& regInfo);
-
+	ErrorCodes resetPwd(UserResetPwdDTO& resetInfo);
+	bool checkLogin(const UserLoginReqDTO& req, UserLoginRspDTO& rsp);
 private:
 	std::unique_ptr<MysqlPool> pool_;
 };
