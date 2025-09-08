@@ -40,7 +40,7 @@ class  StatusGrpcImpl final :public StatusService::Service
 {
 public:
 	StatusGrpcImpl();
-	Status GetChatServer(ServerContext* context, const GetChatServerReq* request, GetChatServerRsp* response);
+	Status GetChatServer(ServerContext* context, const GetChatServerReq* request, GetChatServerRsp* reply);
 	Status Login(ServerContext* context, const LoginReq* request, LoginRsp* response);
 private:
 	void insertToken(int uid, std::string token);

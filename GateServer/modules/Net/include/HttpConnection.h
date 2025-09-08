@@ -23,7 +23,7 @@ class HttpConnection:public std::enable_shared_from_this< HttpConnection>
 	friend bool handleJsonRequest(std::shared_ptr<HttpConnection>,
 		JsonBusinessHandler);
 public:
-	//friend class LoginSystem;
+	//friend class LogicSystem;
 	HttpConnection(boost::asio::io_context& ioc);
 	tcp::socket& getSocket();
 	void start();

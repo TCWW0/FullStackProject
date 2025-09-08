@@ -30,8 +30,9 @@ private:
     std::mutex mutex_;
 };
 
+#define DEBUG_
 // »’÷æ∫Í
-#ifdef DEBUG
+#ifdef DEBUG_
 #define LOG_DEBUG(fmt, ...) Logger::GetInstance().log(Level::DEBUG, __FILE__, __LINE__, fmt, ##__VA_ARGS__)
 #else
 #define LOG_DEBUG(fmt, ...) ((void)0)

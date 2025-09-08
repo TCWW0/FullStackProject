@@ -1,0 +1,127 @@
+<mxfile host="Electron" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/26.1.1 Chrome/132.0.6834.210 Electron/34.3.3 Safari/537.36" version="26.1.1">
+  <diagram name="第 1 页" id="cVc1OBFix8FIzhN9Z-Xc">
+    <mxGraphModel dx="2288" dy="871" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="sdkzlbfhmepHeseHEwTP-44" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" source="sdkzlbfhmepHeseHEwTP-1" target="sdkzlbfhmepHeseHEwTP-2" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="sdkzlbfhmepHeseHEwTP-1" value="Acceptor" style="rounded=1;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="315" y="80" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="sdkzlbfhmepHeseHEwTP-9" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" source="sdkzlbfhmepHeseHEwTP-2" target="sdkzlbfhmepHeseHEwTP-7" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="sdkzlbfhmepHeseHEwTP-2" value="" style="swimlane;startSize=0;" parent="1" vertex="1">
+          <mxGeometry x="80" y="200" width="590" height="190" as="geometry" />
+        </mxCell>
+        <mxCell id="sdkzlbfhmepHeseHEwTP-3" value="IOContext" style="rounded=1;whiteSpace=wrap;html=1;" parent="sdkzlbfhmepHeseHEwTP-2" vertex="1">
+          <mxGeometry x="20" y="30" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="sdkzlbfhmepHeseHEwTP-4" value="IOContext" style="rounded=1;whiteSpace=wrap;html=1;" parent="sdkzlbfhmepHeseHEwTP-2" vertex="1">
+          <mxGeometry x="160" y="30" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="sdkzlbfhmepHeseHEwTP-5" value="IOContext" style="rounded=1;whiteSpace=wrap;html=1;" parent="sdkzlbfhmepHeseHEwTP-2" vertex="1">
+          <mxGeometry x="300" y="30" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="sdkzlbfhmepHeseHEwTP-6" value="IOContext" style="rounded=1;whiteSpace=wrap;html=1;" parent="sdkzlbfhmepHeseHEwTP-2" vertex="1">
+          <mxGeometry x="440" y="30" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="sdkzlbfhmepHeseHEwTP-8" value="每个IOContext位于一个线程，同时可以向下层的逻辑处理线程投递" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;" parent="sdkzlbfhmepHeseHEwTP-2" vertex="1">
+          <mxGeometry x="70" y="120" width="440" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="sdkzlbfhmepHeseHEwTP-7" value="" style="swimlane;startSize=0;" parent="1" vertex="1">
+          <mxGeometry x="-30" y="490" width="810" height="450" as="geometry" />
+        </mxCell>
+        <mxCell id="sdkzlbfhmepHeseHEwTP-15" value="" style="swimlane;startSize=0;" parent="sdkzlbfhmepHeseHEwTP-7" vertex="1">
+          <mxGeometry x="30" y="20" width="220" height="380" as="geometry" />
+        </mxCell>
+        <mxCell id="sdkzlbfhmepHeseHEwTP-17" value="" style="swimlane;startSize=0;" parent="sdkzlbfhmepHeseHEwTP-15" vertex="1">
+          <mxGeometry x="5" y="109" width="205" height="241" as="geometry" />
+        </mxCell>
+        <mxCell id="sdkzlbfhmepHeseHEwTP-19" value="MysqlConn" style="rounded=1;whiteSpace=wrap;html=1;" parent="sdkzlbfhmepHeseHEwTP-17" vertex="1">
+          <mxGeometry x="39" y="11" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="sdkzlbfhmepHeseHEwTP-20" value="RedisConn" style="rounded=1;whiteSpace=wrap;html=1;" parent="sdkzlbfhmepHeseHEwTP-17" vertex="1">
+          <mxGeometry x="39" y="81" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="sdkzlbfhmepHeseHEwTP-21" value="GrpcConn" style="rounded=1;whiteSpace=wrap;html=1;" parent="sdkzlbfhmepHeseHEwTP-17" vertex="1">
+          <mxGeometry x="39" y="151" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="sdkzlbfhmepHeseHEwTP-16" value="LogicSystem" style="rounded=1;whiteSpace=wrap;html=1;" parent="sdkzlbfhmepHeseHEwTP-15" vertex="1">
+          <mxGeometry x="47.5" y="10" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="sdkzlbfhmepHeseHEwTP-18" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="sdkzlbfhmepHeseHEwTP-15" source="sdkzlbfhmepHeseHEwTP-16" target="sdkzlbfhmepHeseHEwTP-17" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="sdkzlbfhmepHeseHEwTP-30" value="" style="swimlane;startSize=0;" parent="sdkzlbfhmepHeseHEwTP-7" vertex="1">
+          <mxGeometry x="520" y="30" width="220" height="380" as="geometry" />
+        </mxCell>
+        <mxCell id="sdkzlbfhmepHeseHEwTP-31" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="sdkzlbfhmepHeseHEwTP-30" source="sdkzlbfhmepHeseHEwTP-32" target="sdkzlbfhmepHeseHEwTP-33" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="sdkzlbfhmepHeseHEwTP-32" value="LogicSystem" style="rounded=1;whiteSpace=wrap;html=1;" parent="sdkzlbfhmepHeseHEwTP-30" vertex="1">
+          <mxGeometry x="47.5" y="20" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="sdkzlbfhmepHeseHEwTP-33" value="" style="swimlane;startSize=0;" parent="sdkzlbfhmepHeseHEwTP-30" vertex="1">
+          <mxGeometry x="5" y="109" width="205" height="241" as="geometry" />
+        </mxCell>
+        <mxCell id="sdkzlbfhmepHeseHEwTP-34" value="MysqlConn" style="rounded=1;whiteSpace=wrap;html=1;" parent="sdkzlbfhmepHeseHEwTP-33" vertex="1">
+          <mxGeometry x="39" y="11" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="sdkzlbfhmepHeseHEwTP-35" value="RedisConn" style="rounded=1;whiteSpace=wrap;html=1;" parent="sdkzlbfhmepHeseHEwTP-33" vertex="1">
+          <mxGeometry x="39" y="81" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="sdkzlbfhmepHeseHEwTP-36" value="GrpcConn" style="rounded=1;whiteSpace=wrap;html=1;" parent="sdkzlbfhmepHeseHEwTP-33" vertex="1">
+          <mxGeometry x="39" y="151" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="sdkzlbfhmepHeseHEwTP-10" value="通过哈希分桶，一个IOContext上的可能分配到同一个逻辑处理线程中去" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;" parent="1" vertex="1">
+          <mxGeometry x="390" y="420" width="240" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="sdkzlbfhmepHeseHEwTP-37" value="" style="swimlane;startSize=0;" parent="1" vertex="1">
+          <mxGeometry x="250" y="520" width="220" height="380" as="geometry" />
+        </mxCell>
+        <mxCell id="sdkzlbfhmepHeseHEwTP-38" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="sdkzlbfhmepHeseHEwTP-37" source="sdkzlbfhmepHeseHEwTP-39" target="sdkzlbfhmepHeseHEwTP-40" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="sdkzlbfhmepHeseHEwTP-39" value="LogicSystem" style="rounded=1;whiteSpace=wrap;html=1;" parent="sdkzlbfhmepHeseHEwTP-37" vertex="1">
+          <mxGeometry x="47.5" y="20" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="sdkzlbfhmepHeseHEwTP-40" value="" style="swimlane;startSize=0;" parent="sdkzlbfhmepHeseHEwTP-37" vertex="1">
+          <mxGeometry x="5" y="109" width="205" height="241" as="geometry" />
+        </mxCell>
+        <mxCell id="sdkzlbfhmepHeseHEwTP-41" value="MysqlConn" style="rounded=1;whiteSpace=wrap;html=1;" parent="sdkzlbfhmepHeseHEwTP-40" vertex="1">
+          <mxGeometry x="39" y="11" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="sdkzlbfhmepHeseHEwTP-42" value="RedisConn" style="rounded=1;whiteSpace=wrap;html=1;" parent="sdkzlbfhmepHeseHEwTP-40" vertex="1">
+          <mxGeometry x="39" y="81" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="sdkzlbfhmepHeseHEwTP-43" value="GrpcConn" style="rounded=1;whiteSpace=wrap;html=1;" parent="sdkzlbfhmepHeseHEwTP-40" vertex="1">
+          <mxGeometry x="39" y="151" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="_a_F8IgIUToLjM7mz1Od-1" value="" style="swimlane;startSize=0;" vertex="1" parent="1">
+          <mxGeometry x="-310" y="350" width="220" height="380" as="geometry" />
+        </mxCell>
+        <mxCell id="_a_F8IgIUToLjM7mz1Od-2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="_a_F8IgIUToLjM7mz1Od-1" source="_a_F8IgIUToLjM7mz1Od-3" target="_a_F8IgIUToLjM7mz1Od-4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="_a_F8IgIUToLjM7mz1Od-3" value="LogicSystem" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="_a_F8IgIUToLjM7mz1Od-1">
+          <mxGeometry x="47.5" y="20" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="_a_F8IgIUToLjM7mz1Od-4" value="" style="swimlane;startSize=0;" vertex="1" parent="_a_F8IgIUToLjM7mz1Od-1">
+          <mxGeometry x="5" y="109" width="205" height="241" as="geometry" />
+        </mxCell>
+        <mxCell id="_a_F8IgIUToLjM7mz1Od-5" value="MysqlConn" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="_a_F8IgIUToLjM7mz1Od-4">
+          <mxGeometry x="39" y="11" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="_a_F8IgIUToLjM7mz1Od-6" value="RedisConn" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="_a_F8IgIUToLjM7mz1Od-4">
+          <mxGeometry x="39" y="81" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="_a_F8IgIUToLjM7mz1Od-7" value="GrpcConn" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="_a_F8IgIUToLjM7mz1Od-4">
+          <mxGeometry x="39" y="151" width="120" height="60" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

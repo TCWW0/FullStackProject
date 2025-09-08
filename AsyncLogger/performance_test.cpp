@@ -30,17 +30,17 @@ int main() {
     }
 
     // 延迟测试
-    std::cout << "\n=== 开始延迟测试 ===" << std::endl;
+    /*std::cout << "\n=== 开始延迟测试 ===" << std::endl;
     auto latencyResult = PerformanceTester::runLatencyTest(logger, 10000);
     PerformanceTester::printResult(latencyResult, "延迟测试");
-    latencyResults.push_back(latencyResult);
+    latencyResults.push_back(latencyResult);*/
 
     // 内存测试
-    PerformanceTester::runMemoryTest(logger, 30);
+    //PerformanceTester::runMemoryTest(logger, 30);
 
     // 保存结果
     PerformanceTester::saveResultsToCSV(throughputResults, "throughput_results.csv");
-    PerformanceTester::saveResultsToCSV(latencyResults, "latency_results.csv");
+    //PerformanceTester::saveResultsToCSV(latencyResults, "latency_results.csv");
 
     // 停止日志系统
     std::cout << "停止日志系统...\n";

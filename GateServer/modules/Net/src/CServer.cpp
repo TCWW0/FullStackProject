@@ -19,14 +19,20 @@ void CServer::startAccept()
 	auto& service = AsioServicePool::GetInstance().getService();
 	std::shared_ptr<HttpConnection> connection = std::make_shared< HttpConnection>(service);
 	acceptor_.async_accept(connection->getSocket(), [self,connection](boost::system::error_code ec) {
-		if (ec) {
-			LOG_ERROR("Error accepted the new connection,message is %s", ec.message().c_str());
+		try {
+			if (ec) {
+				//LOG_ERROR("Error accepted the new connection,message is %s", ec.message().c_str());
+				self->startAccept();
+				return;
+			}
+			LOG_DEBUG("Accepted the msg,begin to handle");
 			self->startAccept();
+			connection->start();
 			return;
 		}
-		LOG_DEBUG("Accepted the msg,begin to handle");
-		self->startAccept();
-		connection->start();
-		return;
+		catch (std::exception& exp) {
+			LOG_INFO("Exception: %s", exp.what());
+		}
+		
 	});
 }

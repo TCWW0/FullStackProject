@@ -17,6 +17,7 @@ public:
     // Hash ²Ù×÷
     bool HSet(const std::string& key, const std::string& field, const std::string& value);
     bool HGet(const std::string& key, const std::string& field, std::string& value);
+    bool HGetAll(const std::string& key, std::unordered_map<std::string, std::string>& out);
     bool HDel(const std::string& key, const std::string& field);
 
     // List ²Ù×÷
@@ -24,6 +25,8 @@ public:
     bool RPush(const std::string& key, const std::string& value);
     bool LPop(const std::string& key, std::string& value);
     bool RPop(const std::string& key, std::string& value);
+
+    sw::redis::Redis& GetClient() { return *pool_; }
 
 //Config
 private:

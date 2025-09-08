@@ -70,13 +70,12 @@ namespace async_log {
 
 		void append(const char* data, std::size_t len){
 			if (!file_.is_open())rollFile();
-
-			file_.write(data, len);
-			written_bytes_ += len;
-			if (written_bytes_ > roll_size_) {	
+			if (written_bytes_+len > roll_size_) {
 				//如果本次写入之后对应的日志文件的大小大于了对应的总大小，新开一个文件进行储存
 				rollFile();
 			}
+			file_.write(data, len);
+			written_bytes_ += len;
 		}
 
 		void flush() {
@@ -130,7 +129,7 @@ namespace async_log {
 	public:
 		//初始化基本配置，之后考虑使用配置文件来进行对应的读取
 		AsyncLogger(const std::string& basename = "log",
-			std::size_t roll_size = 1000 * 1000 * 1024,
+			std::size_t roll_size = 1000 * 1000 * 1024,		//1000M大小，可以酌情修改
 			int flush_interval = 3,
 			LogLevel min_level = LogLevel::INFO)
 			:basename_(basename),

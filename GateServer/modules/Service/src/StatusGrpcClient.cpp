@@ -56,6 +56,7 @@ StatusServerConnPool::~StatusServerConnPool()
 
 StatusGrpcClient::StatusGrpcClient()
 {
+	pool_ = std::make_unique<StatusServerConnPool>();
 }
 
 

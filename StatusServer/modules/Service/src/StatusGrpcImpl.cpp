@@ -3,20 +3,14 @@
 #include <string>
 
 #include "StatusGrpcImpl.h"
-#include "boost/uuid/uuid.hpp"
-#include "boost/uuid/uuid_generators.hpp"
-#include "boost/uuid/uuid_io.hpp"
+
 #include "RedisMgr.h"
 #include "ConfigMgr.h"
 #include "Logger.h"
 #include "const.h"
+#include "ServerMgr.h"
 
-std::string generateUuid() {
-    boost::uuids::uuid uuid_ = boost::uuids::random_generator()();
-    std::string unique_string = boost::uuids::to_string(uuid_);
-    return unique_string;
-}
-
+//之后再逐步的消除这些信息
 StatusGrpcImpl::StatusGrpcImpl()
 {
     auto& cfgMgr = ConfigMgr::Inst();
@@ -37,21 +31,39 @@ StatusGrpcImpl::StatusGrpcImpl()
 
 Status StatusGrpcImpl::GetChatServer(ServerContext* context, const GetChatServerReq* request, GetChatServerRsp* response)
 {
-    auto server = getChatServer();
+    //auto server = getChatServer();
+    auto server = ServerMgr::GetInstance().GetBestServer();
+    std::cout << "the server info is " << server.host << ":" << server.port << std::endl;
     std::string token = generateUuid();
 
     response->set_error(ErrorCodes::Success);
     response->set_host(server.host);
-    response->set_port(server.port);
+    response->set_port(std::to_string(server.port));
     response->set_token(token);
 
     insertToken(request->uid(), token);
     return Status::OK;
 }
 
-Status StatusGrpcImpl::Login(ServerContext* context, const LoginReq* request, LoginRsp* response)
+Status StatusGrpcImpl::Login(ServerContext* context, const LoginReq* request, LoginRsp* reply)
 {
-    return Status();
+    auto uid = request->uid();
+    auto token = request->token();
+    std::string token_key = USERTOKENPREFIX + uid;
+    std::string token_value;
+    bool success = RedisMgr::GetInstance().Get(token_key, token_value);
+    if (!success) {
+        reply->set_error(ErrorCodes::UidInvalid);
+        return Status::OK;
+    }
+    if (token_value != token) {
+        reply->set_error(ErrorCodes::TokenInvalid);
+        return Status::OK;
+    }
+    reply->set_error(ErrorCodes::Success);
+    reply->set_uid(uid);
+    reply->set_token(token);
+    return Status::OK;
 }
 
 void StatusGrpcImpl::insertToken(int uid, std::string token)

@@ -1,6 +1,7 @@
 #include "RedisMgr.h"
 #include "ConfigMgr.h"
 #include "Logger.h"
+#include "const.h"
 
 //通过读取配置来初始化我们的池子
 RedisMgr::RedisMgr() {
@@ -177,3 +178,52 @@ bool RedisMgr::RPop(const std::string& key, std::string& value) {
         return false;
     }
 }
+
+std::string RedisMgr::acquireLock(const std::string& lockName, int lockTimeout, int acquireTimeout)
+{
+    std::string identifier = generateUUID();
+
+    auto& redis = *pool_;
+    auto start = std::chrono::steady_clock::now();
+    auto timeout = std::chrono::milliseconds(acquireTimeout * 1000);
+
+    while (std::chrono::steady_clock::now() - start < timeout) {
+        try {
+            auto result = redis.set(lockName, identifier,
+                std::chrono::seconds(lockTimeout),
+                sw::redis::UpdateType::NOT_EXIST);
+            if (result) {
+                return identifier;
+            }
+        }
+        catch (const std::exception& e) {
+            //TODO: 记录日志
+        }
+        std::this_thread::sleep_for(std::chrono::milliseconds(50));
+    }
+    return "";//获取锁失败
+}
+
+bool RedisMgr::releaseLock(const std::string& lockName, const std::string& identifier)
+{
+    if (identifier.empty())return true;
+
+    auto& redis = *pool_;
+    static const std::string lua_script = R"(
+        if redis.call("get", KEYS[1]) == ARGV[1] then
+            return redis.call("del", KEYS[1])
+        else
+            return 0
+        end
+    )";
+
+    try {
+        auto removed = redis.eval<long long>(lua_script, { lockName }, { identifier });
+        return removed == 1;
+    }
+    catch (const std::exception& e) {
+        // TODO: 记录日志
+        return false;
+    }
+}
+

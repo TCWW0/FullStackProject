@@ -1,6 +1,6 @@
 #include "HttpConnection.h"
 #include "Logger.h"
-#include "LoginSystem.h"
+#include "LogicSystem.h"
 
 HttpConnection::HttpConnection(boost::asio::io_context& ioc)
 	:socket_(ioc),timer_(ioc.get_executor()),buffer_(8192)
@@ -67,10 +67,10 @@ void HttpConnection::hanldeReq()
 	switch (method)
 	{
 		case boost::beast::http::verb::get:
-			success = LoginSystem::GetInstance().handleGet(url_, shared_from_this());
+			success = LogicSystem::GetInstance().handleGet(url_, shared_from_this());
 			break;
 		case boost::beast::http::verb::post:
-			success = LoginSystem::GetInstance().handlePost(url_, shared_from_this());
+			success = LogicSystem::GetInstance().handlePost(url_, shared_from_this());
 			break;
 		default:
 			boost::beast::ostream(response_.body()) << "url not found\r\n";

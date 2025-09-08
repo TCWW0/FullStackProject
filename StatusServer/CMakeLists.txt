@@ -40,11 +40,12 @@ set(CORE_DEPENDENCIES
 set(GLOBAL_DEPENDENCIES "")
 
 # Boost配置 (重点包含asio)
-find_package(Boost 1.70 REQUIRED COMPONENTS system uuid)
+find_package(Boost 1.70 REQUIRED COMPONENTS system uuid filesystem)
 add_library(global_Boost INTERFACE)
 target_link_libraries(global_Boost INTERFACE 
     Boost::boost  # Header-only libraries
     Boost::system
+    Boost::filesystem
 )
 list(APPEND GLOBAL_DEPENDENCIES global_Boost)
 
@@ -62,6 +63,12 @@ find_package(Protobuf CONFIG REQUIRED)
 add_library(global_protobuf INTERFACE)
 target_link_libraries(global_protobuf INTERFACE protobuf::libprotobuf)
 list(APPEND GLOBAL_DEPENDENCIES global_protobuf)
+
+# Redis++ 配置
+find_package(redis++ CONFIG REQUIRED)
+add_library(global_redis++ INTERFACE)
+target_link_libraries(global_redis++ INTERFACE redis++::redis++)
+list(APPEND GLOBAL_DEPENDENCIES global_redis++)
 
 # ============================= Protobuf/gRPC自动生成 =============================
 file(GLOB PROTO_FILES "proto/*.proto")
@@ -89,11 +96,6 @@ if(PROTO_FILES)
     # 设置生成目录
     set(PROTO_GEN_DIR ${CMAKE_BINARY_DIR}/proto)
     file(MAKE_DIRECTORY ${PROTO_GEN_DIR})
-    
-    # 添加自定义目标
-    #add_custom_target(proto_gen ALL
-    #    COMMENT "Generating gRPC/Protobuf sources"
-    #)
 
     # 定义变量收集所有生成的文件
     set(ALL_PROTO_SRCS "")
@@ -132,7 +134,7 @@ if(PROTO_FILES)
         # 添加文件分组（在 IDE 中显示）
         source_group("Generated\\\\Protobuf" FILES ${PROTO_SRCS} ${PROTO_HDRS})
     endforeach()
-    
+
     # 添加生成目录到全局包含路径
     include_directories(${PROTO_GEN_DIR})
     message(STATUS "Added protobuf/gRPC generated code directory: ${PROTO_GEN_DIR}")
@@ -141,9 +143,9 @@ endif()
 # ============================= 模块自动发现 =============================
 # 设置模块依赖关系（手动指定）
 set(MODULE_DEPENDENCIES
-    "Service:Utils"   # Service 依赖 Utils
-    "${PROJECT_NAME}:Service"  # 添加主服务器对Service模块的依赖
-   # "Net:Service"      
+    "Global:Utils"
+    "Service:Global"   # Service 依赖 Utils
+    #"${PROJECT_NAME}:Service"  # 添加主服务器对Service模块的依赖   
 )
 
 # 模块配置函数（修复头文件包含问题）

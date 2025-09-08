@@ -13,15 +13,15 @@ class HttpConnection;
 
 using HttpHandler = std::function<void(std::shared_ptr<HttpConnection>)>;
 
-class LoginSystem :public Singleton<LoginSystem>
+class LogicSystem :public Singleton<LogicSystem>
 {
-	friend class Singleton<LoginSystem>;
+	friend class Singleton<LogicSystem>;
 public:
-	~LoginSystem();
+	~LogicSystem();
 	bool handleGet(std::string url, std::shared_ptr<HttpConnection>);
 	bool handlePost(std::string url, std::shared_ptr<HttpConnection>);
 private:
-	LoginSystem();
+	LogicSystem();
 	void regGet(std::string url, HttpHandler handler);
 	void regPost(std::string url, HttpHandler handler);
 	

@@ -1,4 +1,4 @@
-#include "LoginSystem.h"
+#include "LogicSystem.h"
 #include "HttpConnection.h"
 #include "Logger.h"
 #include "MySQLMgr.h"
@@ -8,9 +8,9 @@
 
 //handleJsonRequest该函数本身只提供最基础的解析，对应的内部是否有成员需要自己判断
 
-LoginSystem::LoginSystem()
+LogicSystem::LogicSystem()
 {
-	LOG_INFO("LoginSystem start successfully");
+	LOG_INFO("LogicSystem start successfully");
 	regGet("/get_test", [](std::shared_ptr<HttpConnection> conn) {
 		return handleJsonRequest(conn, [](const Json::Value& req, Json::Value& rsp) -> bool {
 			rsp["text"] = "Hello World";
@@ -134,17 +134,18 @@ LoginSystem::LoginSystem()
 			rsp["token"] = reply.token();
 			rsp["host"] = reply.host();
 			rsp["port"] = reply.port();
+			std::cout << "the server info is " << reply.host() << ":" << reply.port() << std::endl;
 			return true;
 			}
 		);
 	});
 }
 
-LoginSystem::~LoginSystem()
+LogicSystem::~LogicSystem()
 {
 }
 
-bool LoginSystem::handleGet(std::string url, std::shared_ptr<HttpConnection> conn)
+bool LogicSystem::handleGet(std::string url, std::shared_ptr<HttpConnection> conn)
 {
 	auto iter = get_handlers_.find(url);
 	if (iter == get_handlers_.end()) {
@@ -155,7 +156,7 @@ bool LoginSystem::handleGet(std::string url, std::shared_ptr<HttpConnection> con
 	return true;
 }
 
-bool LoginSystem::handlePost(std::string url, std::shared_ptr<HttpConnection> conn)
+bool LogicSystem::handlePost(std::string url, std::shared_ptr<HttpConnection> conn)
 {
 	auto iter = post_handlers_.find(url);
 	if (iter == post_handlers_.end()) {
@@ -168,12 +169,12 @@ bool LoginSystem::handlePost(std::string url, std::shared_ptr<HttpConnection> co
 
 
 
-void LoginSystem::regGet(std::string url, HttpHandler handler)
+void LogicSystem::regGet(std::string url, HttpHandler handler)
 {
 	get_handlers_.insert(std::make_pair(url, handler));
 }
 
-void LoginSystem::regPost(std::string url, HttpHandler handler)
+void LogicSystem::regPost(std::string url, HttpHandler handler)
 {
 	post_handlers_.insert(std::make_pair(url, handler));
 }

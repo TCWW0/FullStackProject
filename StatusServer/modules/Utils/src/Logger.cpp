@@ -91,11 +91,10 @@ std::string Logger::getTimeStamp() {
 }
 
 unsigned int Logger::getThreadId() {
-    static_assert(sizeof(std::thread::id) <= sizeof(unsigned int),
-        "Thread ID too large");
-
-    auto id = std::this_thread::get_id();
-    return *reinterpret_cast<const unsigned int*>(&id);
+    std::ostringstream oss;
+    oss << std::this_thread::get_id();
+    std::hash<std::string> hasher;
+    return static_cast<unsigned int>(hasher(oss.str()));
 }
 
 std::string Logger::levelToString(Level level) {
